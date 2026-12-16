@@ -2,7 +2,7 @@
 #
 # Helm chart management tools.
 
-VERSION_BIN="261125"
+VERSION_BIN="261217"
 
 SN="${0##*/}"
 ID="[${SN%.sh}]"
@@ -422,7 +422,7 @@ fi
 # stage: ARCHIVE
 #
 if [ $ARCHIVE -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ARCHIVE (DIR=$ARCHIVE_DIR)"
 
   if [ ! -d "$ARCHIVE_DIR" ]; then
@@ -451,7 +451,7 @@ fi
 # stage: INSTALL-RSYNC
 #
 if [ $INSTALL_RSYNC -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSTALL-RSYNC (EVAL=$EVAL HL=$INSTALL_RSYNC_HL)"
 
   [[ $EVAL -ne 1 ]] && EVAL_OPT="-n" || EVAL_OPT=""
@@ -497,7 +497,7 @@ fi
 # stage: INSTALL-ANPB
 #
 if [ $INSTALL_ANPB -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INSTALL-ANPB (EVAL=$EVAL HP=$INSTALL_ANPB_HP)"
 
   if [ ! $(type -t anpb) ]; then
@@ -526,7 +526,7 @@ fi
 # stage: INFO
 #
 if [ $QUIET -eq 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: INFO"
 
   [[ -n $INFO ]] && echo "info   = ${INFO}"
@@ -579,7 +579,7 @@ fi
 # stage: LINK
 #
 if [ $LINK -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: LINK (EVAL=$EVAL)"
 
   if [ ! -d $EDIR ]; then
@@ -616,7 +616,7 @@ fi
 # stage: LINK-CHECK
 #
 if [ $LINK_CHECK -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: LINK-CHECK"
 
   if [ ! -d $EDIR ]; then
@@ -640,7 +640,7 @@ fi
 # stage: EXEC
 #
 if [ $EXEC -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: EXEC"
 
   if [ "$WDIR" != "" ]; then
@@ -673,7 +673,7 @@ fi
 # stage: ENV-LIST
 #
 if [ $ELIST -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ENV-LIST"
 
   if [ ! -d $EDIR ]; then
@@ -689,7 +689,7 @@ fi
 # stage: ENV-SHOW
 #
 if [ $ESHOW -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ENV-SHOW (re: *$ESHOW_RE*)"
 
   if [ "$A" != "hman" -a  "$ESHOW_RE" = "" ]; then
@@ -716,7 +716,7 @@ fi
 # stage: ENV-EDIT
 #
 if [ $EEDIT -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ENV-EDIT"
 
   if [ ! -d $EDIR ]; then
@@ -732,7 +732,7 @@ fi
 # stage: ENV-EDIT-TEMPLATE
 #
 if [ $EEDIT_TEMPLATE -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: ENV-EDIT-TEMPLATE"
 
   if [ ! -d $EDIR ]; then
@@ -754,7 +754,7 @@ fi
 # stage: REPO-LIST
 #
 if [ $RLIST -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: REPO-LIST"
 
   set -ex
@@ -766,7 +766,7 @@ fi
 # stage: REPO-UPDATE
 #
 if [ $RUPDATE -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: REPO-UPDATE"
 
   if [ "$OPTS2" != "" ]; then
@@ -788,7 +788,7 @@ fi
 # stage: REPO-SEARCH
 #
 if [ $RSEARCH -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: REPO-SEARCH"
 
   if [ "$OPTS2" != "" ]; then
@@ -810,7 +810,7 @@ fi
 # stage: CHART-SHOW
 #
 if [ $CSHOW -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: CHART-SHOW"
 
   if [ $CSHOW -eq 1 ]; then
@@ -832,7 +832,7 @@ fi
 # stage: APP-DIFF
 #
 if [ $ADIFF -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: APP-DIFF"
 
   set -ex
@@ -844,7 +844,7 @@ fi
 # stage: APP-INIT
 #
 if [ $AINIT -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: APP-INIT (EVAL=$EVAL)"
 
   for cmd in "${INIT[@]}"; do
@@ -862,7 +862,7 @@ fi
 # stage: APP-INSTALL-UPDATE
 #
 if [ $AINSTALL -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: APP-INSTALL-UPDATE"
 
   if [ $EVAL -eq 0 ]; then
@@ -880,7 +880,7 @@ fi
 # stage: APP-UNINSTALL
 #
 if [ $AUNINSTALL -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: APP-UNINSTALL"
 
   if [ $EVAL -eq 0 ]; then
@@ -898,7 +898,7 @@ fi
 # stage: APP-LIST
 #
 if [ $ALIST -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: APP-LIST"
 
   set -ex
@@ -910,7 +910,7 @@ fi
 # stage: APP-HISTORY
 #
 if [ $AHISTORY -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: APP-HISTORY"
 
   set -ex
@@ -922,7 +922,7 @@ fi
 # stage: APP-MANIFEST
 #
 if [ $AMANIFEST -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: APP-MANIFEST"
 
   set -ex
@@ -934,7 +934,7 @@ fi
 # stage: APP-CHART
 #
 if [ $ACHART -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: APP-CHART (re: *$ACHART_RE*)"
 
   (
@@ -960,7 +960,7 @@ fi
 # stage: APP-LOG
 #
 if [ $ALOG -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: APP-LOG"
 
   set -ex
@@ -972,7 +972,7 @@ fi
 # stage: RES-ROLLOUT-RESTART
 #
 if [ $RRESTART -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RES-ROLLOUT-RESTART"
 
   set -ex
@@ -984,7 +984,7 @@ fi
 # stage: RES-ROLLOUT-HISTORY
 #
 if [ $RHISTORY -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RES-ROLLOUT-HISTORY"
 
   set -ex
@@ -996,7 +996,7 @@ fi
 # stage: RES-ROLLOUT-STATUS
 #
 if [ $RSTATUS -eq 1 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RES-ROLLOUT-STATUS"
 
   set -ex
@@ -1008,7 +1008,7 @@ fi
 # stage: RES-SCALE
 #
 if [ "$RSCALE" != "" ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: RES-SCALE"
 
   set -ex
@@ -1020,7 +1020,7 @@ fi
 # stage: SPOOLER-LIST
 #
 if [ $SLIST -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LIST"
 
   if [ ! -d "$SDIR" ]; then
@@ -1038,7 +1038,7 @@ fi
 # stage: SPOOLER-LOAD
 #
 if [ $SLOAD -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: SPOOLER-LOAD"
 
   if [ ! -f "$SDIR" -a ! -d "$SDIR" ]; then
@@ -1079,7 +1079,7 @@ fi
 # stage: BACKUP
 #
 if [ $BACKUP -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: BACKUP"
 
   if [ ! -d $DDIR ]; then
@@ -1101,7 +1101,7 @@ fi
 # stage: BACKUP-LIST
 #
 if [ $BACKUP_LIST -ne 0 ]; then
-  (( $s != 0 )) && echo; ((++s))
+  (( s != 0 )) && echo; (( ++s ))
   echo "$ID: stage: BACKUP-LIST"
 
   set -x
